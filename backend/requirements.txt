@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+nltk
+matplotlib
+seaborn
+requests
+jupyter
+wordcloud
+scipy
+joblib
+fastapi
+uvicorn
+pydantic
+httpx
