@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.cors import CORSMiddleware
 
 from api.core.config import BACKEND_VERSION, Settings
-from api.routes import health, research
+from api.routes import career, health, research
 from api.services.research_service import ArtifactError
 
 LOGGER = logging.getLogger("ai_trend_hunter.api")
@@ -45,11 +45,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         CORSMiddleware,
         allow_origins=list(app_settings.cors_origins),
         allow_credentials=False,
-        allow_methods=["GET", "OPTIONS"],
+        allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["*"],
     )
     application.include_router(health.router, prefix="/api")
     application.include_router(research.router, prefix="/api")
+    application.include_router(career.router, prefix="/api")
 
     @application.exception_handler(ArtifactError)
     async def artifact_error_handler(
